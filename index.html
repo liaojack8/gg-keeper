@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Giffgaff 保号助手</title>
+    <title>Giffgaff 保號助手</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { 
@@ -139,43 +139,43 @@
 </head>
 <body>
     <div class="container">
-        <h1>🇬🇧 Giffgaff 保号</h1>
-        <div class="subtitle">极简流量消耗工具</div>
+        <h1>🇬🇧 Giffgaff 保號</h1>
+        <div class="subtitle">極簡流量消耗工具</div>
         
         <div class="info-box">
-            <strong>本次将消耗：</strong>
-            约 120 KB 数据流量<br>
-            预计费用：2-3 便士 (£0.02-0.03)
+            <strong>本次將消耗：</strong>
+            約 120 KB 數據流量<br>
+            預計費用：2-3 便士 (£0.02-0.03)
         </div>
         
         <button id="btn" onclick="consumeData()">
-            🚀 开始保号
+            🚀 開始保號
         </button>
         
         <div id="status"></div>
         
         <div class="history">
-            <div class="history-title">使用记录</div>
+            <div class="history-title">使用記錄</div>
             <div id="historyList"></div>
         </div>
         
         <div class="warning">
-            <strong>⚠️ 使用前必读：</strong>
-            1. 关闭 Wi-Fi，确保使用移动数据<br>
-            2. 禁止其他应用联网权限<br>
-            3. 仅允许浏览器使用移动数据<br>
-            4. 完成后立即关闭移动数据
+            <strong>⚠️ 使用前必讀：</strong>
+            1. 關閉 Wi-Fi，確保使用移動數據<br>
+            2. 禁止其他應用聯網權限<br>
+            3. 僅允許瀏覽器使用移動數據<br>
+            4. 完成後立即關閉移動數據
         </div>
     </div>
 
     <script>
-        // 加载历史记录
+        // 加載歷史記錄
         function loadHistory() {
             const history = JSON.parse(localStorage.getItem('ggHistory') || '[]');
             const historyList = document.getElementById('historyList');
             
             if (history.length === 0) {
-                historyList.innerHTML = '<div class="history-item">暂无记录</div>';
+                historyList.innerHTML = '<div class="history-item">暫無記錄</div>';
                 return;
             }
             
@@ -184,7 +184,7 @@
             ).join('');
         }
         
-        // 保存历史记录
+        // 保存歷史記錄
         function saveHistory(size) {
             const history = JSON.parse(localStorage.getItem('ggHistory') || '[]');
             const now = new Date();
@@ -196,7 +196,7 @@
                 timestamp: now.getTime()
             });
             
-            // 只保留最近20条记录
+            // 只保留最近20條記錄
             if (history.length > 20) {
                 history.shift();
             }
@@ -211,9 +211,9 @@
             
             btn.disabled = true;
             status.className = 'loading';
-            status.innerHTML = "📡 正在连接服务器...<br><div class='stats'>请保持网络连接</div>";
+            status.innerHTML = "📡 正在連接服務器...<br><div class='stats'>請保持網絡連接</div>";
 
-            // 防缓存：添加时间戳
+            // 防緩存：添加時間戳
             const timestamp = new Date().getTime();
             const randomStr = Math.random().toString(36).substring(7);
             const fileUrl = `payload.txt?t=${timestamp}&r=${randomStr}`; 
@@ -221,14 +221,14 @@
             const startTime = new Date().getTime();
 
             fetch(fileUrl, {
-                cache: 'no-store',  // 强制不使用缓存
+                cache: 'no-store',  // 強制不使用緩存
                 headers: {
                     'Cache-Control': 'no-cache, no-store, must-revalidate',
                     'Pragma': 'no-cache'
                 }
             })
                 .then(response => {
-                    if (!response.ok) throw new Error('网络请求失败');
+                    if (!response.ok) throw new Error('網絡請求失敗');
                     return response.blob();
                 })
                 .then(blob => {
@@ -237,30 +237,30 @@
                     
                     status.className = 'success';
                     status.innerHTML = `
-                        ✅ 保号成功！
+                        ✅ 保號成功！
                         <div class='stats'>
                             已消耗：${sizeInKB} KB<br>
-                            耗时：${duration} 秒
+                            耗時：${duration} 秒
                         </div>
                     `;
                     
-                    // 保存记录
+                    // 保存記錄
                     saveHistory(sizeInKB);
                     
                     btn.disabled = false;
-                    btn.innerText = "🔄 再次保号";
+                    btn.innerText = "🔄 再次保號";
                 })
                 .catch(error => {
                     status.className = 'error';
                     status.innerHTML = `
-                        ❌ 操作失败
+                        ❌ 操作失敗
                         <div class='stats'>${error.message}</div>
                     `;
                     btn.disabled = false;
                 });
         }
         
-        // 页面加载时显示历史记录
+        // 頁面加載時顯示歷史記錄
         window.onload = loadHistory;
     </script>
 </body>
